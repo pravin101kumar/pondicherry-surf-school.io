@@ -3,183 +3,692 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pondicherry Surf School | Serenity Beach</title>
-    <meta name="description" content="Learn to surf at the beautiful Serenity Beach in Pondicherry. Beginner-friendly waves, professional instructors, and an unforgettable experience.">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+    <title>Pondicherry Surf School | Learn Surfing in India</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Learn surfing in Pondicherry at Serenity Beach. Best surf school in Pondicherry offering professional surf coaching, beginner lessons, kids surf camps, and surf retreats in India.">
+    <meta name="keywords" content="Surfing in Pondicherry, Best surf school in Pondicherry, Surf lessons India, Serenity Beach surfing, surf training India">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
+
+    <!-- Header / Navbar -->
     <nav class="navbar">
-        <div class="logo">
-            <i class="fa-solid fa-water"></i> PondiSurf
-        </div>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#lessons">Lessons</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="burger">
-            <div class="line1"></div>
-            <div class="line2"></div>
-            <div class="line3"></div>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-water-wave"></i></span>
+                <span class="logo-text">SALT & WAVE</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#home" data-en="Home" data-fr="Accueil">Home</a></li>
+                <li><a href="#about" data-en="About" data-fr="À Propos">About</a></li>
+                <li><a href="#programs" data-en="Programs" data-fr="Programmes">Programs</a></li>
+                <li><a href="#experience" data-en="Experience" data-fr="Expérience">Experience</a></li>
+                <li><a href="#pricing" data-en="Pricing" data-fr="Tarifs">Pricing</a></li>
+                <li><a href="#faq" data-en="FAQ" data-fr="FAQ">FAQ</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <span class="lang-divider">|</span>
+                    <button class="lang-btn" data-lang="fr">FR</button>
+                </div>
+                <a href="#contact" class="btn btn-primary nav-cta" data-en="Book Session" data-fr="Réserver">Book Session</a>
+                <button class="menu-toggle" aria-label="Toggle Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
         </div>
     </nav>
 
+    <!-- 1. Hero Section -->
     <header id="home" class="hero">
         <div class="hero-bg">
-            <img src="assets/hero_surf.png" alt="Surfing at sunrise at Serenity Beach">
+            <!-- Background Image/Video -->
+            <img src="assets/v2/hero_sunrise.png" alt="Surfer at sunrise at Serenity Beach Pondicherry" class="hero-image">
+            <div class="hero-overlay"></div>
         </div>
-        <div class="hero-content">
-            <h1 class="reveal-up">Ride the Waves at Serenity Beach</h1>
-            <p class="reveal-up delay-1">Discover the joy of surfing with Pondicherry's premier surf school. Beginner-friendly waves and expert instruction await.</p>
-            <a href="#lessons" class="btn primary-btn reveal-up delay-2">Book a Lesson</a>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-tag reveal" data-en="🌊 East Coast Surf Training" data-fr="🌊 Entraînement de Surf Côte Est">🌊 East Coast Surf Training</span>
+                <h1 class="reveal" data-en="Ride the Waves in Pondicherry" data-fr="Glissez sur les Vagues de Pondichéry">Ride the Waves in Pondicherry</h1>
+                <p class="reveal" data-en="Professional surf coaching, beginner-friendly lessons, and unforgettable ocean adventures on India’s east coast." data-fr="Coaching professionnel, cours pour débutants et aventures océaniques inoubliables sur la côte est de l'Inde.">Professional surf coaching, beginner-friendly lessons, and unforgettable ocean adventures on India’s east coast.</p>
+                
+                <div class="hero-btns reveal">
+                    <a href="#pricing" class="btn btn-primary" data-en="Book a Surf Session" data-fr="Réserver une session">Book a Surf Session</a>
+                    <a href="#experience" class="btn btn-secondary" data-en="Watch Experience" data-fr="Découvrir l'expérience"><i class="fa-solid fa-play"></i> Watch Experience</a>
+                </div>
+            </div>
+
+            <!-- Floating Glassmorphism Booking Card -->
+            <div class="booking-card glass reveal">
+                <h3 data-en="Quick Booking" data-fr="Réservation Rapide">Quick Booking</h3>
+                <form class="quick-booking-form">
+                    <div class="input-group">
+                        <label for="booking-date" data-en="Select Date" data-fr="Date de début">Select Date</label>
+                        <input type="date" id="booking-date" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="booking-program" data-en="Program" data-fr="Programme">Program</label>
+                        <select id="booking-program" required>
+                            <option value="beginner" data-en="Beginner Lesson" data-fr="Cours Débutant">Beginner Lesson</option>
+                            <option value="intermediate" data-en="Intermediate Training" data-fr="Niveau Intermédiaire">Intermediate Wave Training</option>
+                            <option value="kids" data-en="Kids Surf Camp" data-fr="Camp Enfants">Kids Surf Camp</option>
+                            <option value="private" data-en="Private Coaching" data-fr="Coaching Privé">Private Coaching</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" data-en="Check Availability" data-fr="Vérifier la disponibilité">Check Availability</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Wave Separator Shape -->
+        <div class="wave-separator">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,42.4V0Z" class="shape-fill"></path>
+            </svg>
         </div>
     </header>
 
+    <!-- 2. About Section -->
     <section id="about" class="about">
-        <div class="about-grid">
-            <div class="about-text reveal-left">
-                <h2>Welcome to Your Ocean Playground</h2>
-                <p>Located on the picturesque Serenity Beach, just north of Pondicherry, we offer the perfect environment for both absolute beginners and seasoned wave riders.</p>
-                <p>Our experienced instructors are passionate about the ocean and dedicated to helping you catch your very first wave in a safe, fun, and supportive atmosphere.</p>
-                <div class="features">
-                    <div class="feature-item">
-                        <i class="fa-solid fa-life-ring"></i>
-                        <span>ISA Certified Instructors</span>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fa-solid fa-board-water"></i>
-                        <span>High-Quality Softboards</span>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fa-solid fa-sun"></i>
-                        <span>Best Waves Oct - March</span>
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-info reveal-left">
+                    <span class="section-tag" data-en="Who We Are" data-fr="Qui Sommes-Nous">Who We Are</span>
+                    <h2 data-en="Born in the Ocean, Raised at Serenity Beach" data-fr="Né dans l'Océan, Élevé à Serenity Beach">Born in the Ocean, Raised at Serenity Beach</h2>
+                    <p data-en="Salt & Wave Academy was established with a singular mission: to make the thrill of surfing accessible to everyone while celebrating the unique, vibrant coastal culture of Pondicherry. We combine professional instruction with deep ocean respect." data-fr="L'académie Salt & Wave a été créée avec une mission unique : rendre les sensations du surf accessibles à tous tout en célébrant la culture côtière unique et vibrante de Pondichéry. Nous associons enseignement professionnel et respect de l'océan.">Salt & Wave Academy was established with a singular mission: to make the thrill of surfing accessible to everyone while celebrating the unique, vibrant coastal culture of Pondicherry. We combine professional instruction with deep ocean respect.</p>
+                    <p data-en="Whether you are standing up on a board for the first time or looking to carve clean reef breaks, our safety-first training methodology ensures you grow in confidence and skill under the supervision of highly certified lifesavers." data-fr="Que vous montiez sur une planche pour la première fois ou que vous cherchiez à négocier des vagues de récif, notre méthodologie d'entraînement axée sur la sécurité vous garantit de progresser en confiance sous la supervision de sauveteurs certifiés.">Whether you are standing up on a board for the first time or looking to carve clean reef breaks, our safety-first training methodology ensures you grow in confidence and skill under the supervision of highly certified lifesavers.</p>
+                </div>
+
+                <div class="instructor-showcase reveal-right">
+                    <h3 class="subsection-title" data-en="Our Elite Crew" data-fr="Notre Équipe d'Élite">Our Elite Crew</h3>
+                    <div class="instructor-cards">
+                        <!-- Instructor 1 -->
+                        <div class="instructor-card glass">
+                            <div class="instructor-img-wrapper">
+                                <img src="assets/v2/instructor_1.png" alt="Surf coach Ravi">
+                            </div>
+                            <div class="instructor-details">
+                                <h4>Ravi Kiran</h4>
+                                <p class="role" data-en="Head Instructor" data-fr="Instructeur Principal">Head Instructor</p>
+                                <span class="badge" data-en="10+ Years Exp" data-fr="10+ Ans Exp">10+ Years Exp</span>
+                                <span class="badge" data-en="ISA Level 2 / ILS Rescue" data-fr="ISA Niveau 2 / ILS Sauvetage">ISA Level 2 / ILS Rescue</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Instructor 2 -->
+                        <div class="instructor-card glass">
+                            <div class="instructor-img-wrapper">
+                                <img src="assets/v2/instructor_2.png" alt="Surf coach Ananya">
+                            </div>
+                            <div class="instructor-details">
+                                <h4>Ananya Roy</h4>
+                                <p class="role" data-en="Coaches Coordinator" data-fr="Coordinatrice des coachs">Coaches Coordinator</p>
+                                <span class="badge" data-en="8 Years Exp" data-fr="8 Ans Exp">8 Years Exp</span>
+                                <span class="badge" data-en="ISA Level 1 / First Aid" data-fr="ISA Niveau 1 / Premier Secours">ISA Level 1 / First Aid</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="about-image reveal-right">
-                <img src="assets/about_surf.png" alt="Group ready for surf lesson">
-                <div class="glass-card">
-                    <h3>10+ Years</h3>
-                    <p>Teaching Experience</p>
+        </div>
+    </section>
+
+    <!-- 3. Training Programs Section -->
+    <section id="programs" class="programs">
+        <div class="container">
+            <div class="section-header text-center reveal">
+                <span class="section-tag" data-en="Surf Offerings" data-fr="Nos Offres de Surf">Surf Offerings</span>
+                <h2 data-en="Choose Your Surf Track" data-fr="Choisissez Votre Parcours">Choose Your Surf Track</h2>
+                <p data-en="Tailored training programs designed to transition you from an ocean enthusiast into a confident, self-sufficient wave rider." data-fr="Des programmes d'entraînement sur mesure conçus pour faire de vous un surfeur confiant et autonome.">Tailored training programs designed to transition you from an ocean enthusiast into a confident, self-sufficient wave rider.</p>
+            </div>
+
+            <div class="programs-grid">
+                <!-- Program 1 -->
+                <div class="program-card glass reveal">
+                    <div class="program-img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1502680390469-be75c86b636f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="program-body">
+                        <span class="level-badge level-easy" data-en="Beginner" data-fr="Débutant">Beginner</span>
+                        <h3 data-en="Beginner Surf Lessons" data-fr="Cours de Surf Débutant">Beginner Surf Lessons</h3>
+                        <p data-en="Master the pop-up, ocean safety, and paddling technique in calm, shallow waters." data-fr="Maîtrisez le pop-up, la sécurité dans l'océan et la technique de rame dans des eaux calmes et peu profondes.">Master the pop-up, ocean safety, and paddling technique in calm, shallow waters.</p>
+                        <div class="program-meta">
+                            <span><i class="fa-regular fa-clock"></i> 1.5 Hours</span>
+                            <span><strong>₹1,500</strong></span>
+                        </div>
+                        <a href="#contact" class="btn btn-outline btn-full" data-en="Book Lesson" data-fr="Réserver">Book Lesson</a>
+                    </div>
+                </div>
+
+                <!-- Program 2 -->
+                <div class="program-card glass reveal">
+                    <div class="program-img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1415931633537-351070d20b81?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="program-body">
+                        <span class="level-badge level-medium" data-en="Intermediate" data-fr="Intermédiaire">Intermediate</span>
+                        <h3 data-en="Intermediate Wave Training" data-fr="Entraînement Intermédiaire">Intermediate Wave Training</h3>
+                        <p data-en="Learn to read wave swells, perform green wave takeoffs, and execute basic turns." data-fr="Apprenez à lire la houle, à partir sur des vagues non déferlées et à effectuer des virages de base.">Learn to read wave swells, perform green wave takeoffs, and execute basic turns.</p>
+                        <div class="program-meta">
+                            <span><i class="fa-regular fa-clock"></i> 2 Hours</span>
+                            <span><strong>₹2,200</strong></span>
+                        </div>
+                        <a href="#contact" class="btn btn-outline btn-full" data-en="Book Lesson" data-fr="Réserver">Book Lesson</a>
+                    </div>
+                </div>
+
+                <!-- Program 3 -->
+                <div class="program-card glass reveal">
+                    <div class="program-img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1506544777-64cfbea50085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="program-body">
+                        <span class="level-badge level-easy" data-en="Kids Camp" data-fr="Camp Enfants">Kids Camp</span>
+                        <h3 data-en="Kids Surf Camp" data-fr="Camp de Surf Enfants">Kids Surf Camp</h3>
+                        <p data-en="Fun, safe, and highly supervised lessons for children to build water confidence." data-fr="Des cours amusants, sécurisés et hautement encadrés pour que les enfants prennent confiance dans l'eau.">Fun, safe, and highly supervised lessons for children to build water confidence.</p>
+                        <div class="program-meta">
+                            <span><i class="fa-regular fa-clock"></i> 3 Days</span>
+                            <span><strong>₹3,500</strong></span>
+                        </div>
+                        <a href="#contact" class="btn btn-outline btn-full" data-en="Book Camp" data-fr="Réserver le Camp">Book Camp</a>
+                    </div>
+                </div>
+
+                <!-- Program 4 -->
+                <div class="program-card glass reveal">
+                    <div class="program-img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1516515860838-89793132fcb4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="program-body">
+                        <span class="level-badge level-hard" data-en="All Levels" data-fr="Tous Niveaux">All Levels</span>
+                        <h3 data-en="Weekend Surf Retreats" data-fr="Retraites Surf Week-end">Weekend Surf Retreats</h3>
+                        <p data-en="A comprehensive 2-day ocean getaway combining surf sessions, yoga, and fresh local food." data-fr="Une escapade océanique de 2 jours combinant sessions de surf, yoga et repas locaux frais.">A comprehensive 2-day ocean getaway combining surf sessions, yoga, and fresh local food.</p>
+                        <div class="program-meta">
+                            <span><i class="fa-regular fa-clock"></i> 2 Days</span>
+                            <span><strong>₹5,500</strong></span>
+                        </div>
+                        <a href="#contact" class="btn btn-outline btn-full" data-en="Book Retreat" data-fr="Réserver la Retraite">Book Retreat</a>
+                    </div>
+                </div>
+
+                <!-- Program 5 -->
+                <div class="program-card glass reveal">
+                    <div class="program-img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1520116468816-95b69f847357?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="program-body">
+                        <span class="level-badge level-hard" data-en="Pro Coaching" data-fr="Coaching Pro">Pro Coaching</span>
+                        <h3 data-en="Private Coaching" data-fr="Coaching Privé">Private Coaching</h3>
+                        <p data-en="One-on-one session with video analysis to fine-tune your technique and wave choice." data-fr="Session individuelle avec analyse vidéo pour perfectionner votre technique et votre choix de vagues.">One-on-one session with video analysis to fine-tune your technique and wave choice.</p>
+                        <div class="program-meta">
+                            <span><i class="fa-regular fa-clock"></i> 1.5 Hours</span>
+                            <span><strong>₹3,000</strong></span>
+                        </div>
+                        <a href="#contact" class="btn btn-outline btn-full" data-en="Book Private" data-fr="Réserver Privé">Book Private</a>
+                    </div>
+                </div>
+
+                <!-- Program 6 -->
+                <div class="program-card glass reveal">
+                    <div class="program-img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1517743515433-899478f44ce2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="program-body">
+                        <span class="level-badge level-medium" data-en="Sunrise Surf" data-fr="Surf au Lever du Soleil">Sunrise Surf</span>
+                        <h3 data-en="Sunrise Surf Sessions" data-fr="Sessions de Surf à l'Aube">Sunrise Surf Sessions</h3>
+                        <p data-en="Catch the best, glassy morning swells of Serenity Beach before the crowd arrives." data-fr="Profitez des meilleures vagues matinales de Serenity Beach avant l'arrivée de la foule.">Catch the best, glassy morning swells of Serenity Beach before the crowd arrives.</p>
+                        <div class="program-meta">
+                            <span><i class="fa-regular fa-clock"></i> 2 Hours</span>
+                            <span><strong>₹1,800</strong></span>
+                        </div>
+                        <a href="#contact" class="btn btn-outline btn-full" data-en="Book Sunrise" data-fr="Réserver Aube">Book Sunrise</a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="lessons" class="lessons">
-        <div class="section-title reveal-up">
-            <h2>Our Surf Packages</h2>
-            <p>We provide everything you need to get in the water. Just bring your swimwear, sunscreen, and a smile!</p>
-        </div>
-        <div class="pricing-cards">
-            <div class="card reveal-up">
-                <h3>Taster Session</h3>
-                <div class="price">₹1,500<span>/1.5 hrs</span></div>
-                <ul>
-                    <li><i class="fa-solid fa-check"></i> 1.5 Hour Group Lesson</li>
-                    <li><i class="fa-solid fa-check"></i> Surfboard & Rashguard</li>
-                    <li><i class="fa-solid fa-check"></i> Basic Safety & Pop-up</li>
-                    <li><i class="fa-solid fa-check"></i> Guaranteed Fun</li>
-                </ul>
-                <a href="#contact" class="btn outline-btn">Choose Plan</a>
+    <!-- 4. Why Choose Us Section -->
+    <section class="why-us">
+        <div class="container">
+            <div class="section-header text-center reveal">
+                <span class="section-tag" data-en="The Difference" data-fr="La Différence">The Difference</span>
+                <h2 data-en="Why Surf With Salt & Wave?" data-fr="Pourquoi Surfer avec Salt & Wave ?">Why Surf With Salt & Wave?</h2>
+                <p data-en="We deliver a premium coastal experience built on safety, quality gear, and the pure joy of the ocean." data-fr="Nous offrons une expérience côtière haut de gamme basée sur la sécurité, un équipement de qualité et le plaisir de l'océan.">We deliver a premium coastal experience built on safety, quality gear, and the pure joy of the ocean.</p>
             </div>
-            <div class="card popular reveal-up delay-1">
-                <div class="badge">Most Popular</div>
-                <h3>3-Day Beginner Course</h3>
-                <div class="price">₹4,000<span>/3 sessions</span></div>
-                <ul>
-                    <li><i class="fa-solid fa-check"></i> Three 1.5 Hour Lessons</li>
-                    <li><i class="fa-solid fa-check"></i> Surfboard & Rashguard</li>
-                    <li><i class="fa-solid fa-check"></i> Wave Selection & Paddling</li>
-                    <li><i class="fa-solid fa-check"></i> Photo Package Included</li>
-                </ul>
-                <a href="#contact" class="btn primary-btn">Choose Plan</a>
-            </div>
-            <div class="card reveal-up delay-2">
-                <h3>Board Rental</h3>
-                <div class="price">₹500<span>/hour</span></div>
-                <ul>
-                    <li><i class="fa-solid fa-check"></i> Soft & Hard Boards</li>
-                    <li><i class="fa-solid fa-check"></i> Rashguard Included</li>
-                    <li><i class="fa-solid fa-check"></i> Wax Provided</li>
-                    <li><i class="fa-solid fa-check"></i> Must Be Intermediate</li>
-                </ul>
-                <a href="#contact" class="btn outline-btn">Choose Plan</a>
+
+            <div class="why-us-grid">
+                <!-- Highlight 1 -->
+                <div class="why-card glass reveal">
+                    <div class="why-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3 data-en="Certified Coaches" data-fr="Coachs Certifiés">Certified Coaches</h3>
+                    <p data-en="All surf instructors are ISA certified lifesavers with thousands of hours of ocean coaching experience." data-fr="Tous nos instructeurs de surf sont certifiés ISA avec des milliers d'heures d'expérience de coaching.">All surf instructors are ISA certified lifesavers with thousands of hours of ocean coaching experience.</p>
+                </div>
+
+                <!-- Highlight 2 -->
+                <div class="why-card glass reveal">
+                    <div class="why-icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+                    <h3 data-en="Safe Beaches" data-fr="Plages Sécurisées">Safe Beaches</h3>
+                    <p data-en="Serenity Beach offers gentle, sand-bottom wave breaks perfect for beginners to learn without reefs." data-fr="Serenity Beach offre des vagues douces sur fond de sable, idéales pour apprendre en toute sécurité.">Serenity Beach offers gentle, sand-bottom wave breaks perfect for beginners to learn without reefs.</p>
+                </div>
+
+                <!-- Highlight 3 -->
+                <div class="why-card glass reveal">
+                    <div class="why-icon"><i class="fa-solid fa-users"></i></div>
+                    <h3 data-en="Small Batch Training" data-fr="Petits Groupes">Small Batch Training</h3>
+                    <p data-en="Strict coach-to-student ratio of 1:3 ensures safety, personalized instruction, and maximum stand-up time." data-fr="Un ratio strict de 1:3 entre coach et étudiants garantit la sécurité et un apprentissage personnalisé.">Strict coach-to-student ratio of 1:3 ensures safety, personalized instruction, and maximum stand-up time.</p>
+                </div>
+
+                <!-- Highlight 4 -->
+                <div class="why-card glass reveal">
+                    <div class="why-icon"><i class="fa-solid fa-globe"></i></div>
+                    <h3 data-en="International Standards" data-fr="Normes Internationales">International Surf Standards</h3>
+                    <p data-en="We strictly follow international safety, environmental, and surfing educational guidelines." data-fr="Nous suivons rigoureusement les directives internationales en matière de sécurité et d'environnement.">We strictly follow international safety, environmental, and surfing educational guidelines.</p>
+                </div>
+
+                <!-- Highlight 5 -->
+                <div class="why-card glass reveal">
+                    <div class="why-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <h3 data-en="Equipment Included" data-fr="Équipement Inclus">Equipment Included</h3>
+                    <p data-en="Premium softboards, hardboards, leash, wax, and specialized UV rash guards provided for every student." data-fr="Planches haut de gamme, leash, cire et lycras de protection UV fournis pour chaque cours.">Premium softboards, hardboards, leash, wax, and specialized UV rash guards provided for every student.</p>
+                </div>
+
+                <!-- Highlight 6 -->
+                <div class="why-card glass reveal">
+                    <div class="why-icon"><i class="fa-solid fa-camera-retro"></i></div>
+                    <h3 data-en="Photos & Drone Shots" data-fr="Photos & Vidéos Drone">Photography & Drone Shots</h3>
+                    <p data-en="Professional high-resolution photos and stunning aerial drone footage to immortalize your rides." data-fr="Photos haute résolution et superbes séquences de drone aérien pour immortaliser vos vagues.">Professional high-resolution photos and stunning aerial drone footage to immortalize your rides.</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="gallery" class="gallery">
-        <div class="section-title reveal-up">
-            <h2>The Stoke Gallery</h2>
-            <p>Glimpses of the pure joy and thrill of surfing with us.</p>
-        </div>
-        <div class="gallery-grid">
-            <div class="gallery-item reveal-up"><img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Surfer catching a wave"></div>
-            <div class="gallery-item reveal-up delay-1"><img src="https://images.unsplash.com/photo-1516515860838-89793132fcb4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Surfboards on the beach"></div>
-            <div class="gallery-item reveal-up delay-2"><img src="https://images.unsplash.com/photo-1415931633537-351070d20b81?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sunset surf"></div>
-            <div class="gallery-item reveal-up"><img src="https://images.unsplash.com/photo-1520116468816-95b69f847357?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Surfer wiping out"></div>
-            <div class="gallery-item reveal-up delay-1"><img src="https://images.unsplash.com/photo-1506544777-64cfbea50085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Girl with surfboard"></div>
-            <div class="gallery-item reveal-up delay-2"><img src="https://images.unsplash.com/photo-1517743515433-899478f44ce2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Group walking to surf"></div>
+    <!-- 5. Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <div class="section-header text-center reveal">
+                <span class="section-tag" data-en="The Lifestyle" data-fr="Le Mode de Vie">The Lifestyle</span>
+                <h2 data-en="More Than Just Surfing" data-fr="Bien Plus que du Surf">More Than Just Surfing</h2>
+                <p data-en="Dive into Pondicherry's vibrant beach culture. Connect, grow, and unwind with our community events." data-fr="Plongez dans la culture vibrante de la plage à Pondichéry. Rencontrez, grandissez et détendez-vous avec notre communauté.">Dive into Pondicherry's vibrant beach culture. Connect, grow, and unwind with our community events.</p>
+            </div>
+
+            <!-- Dynamic Image Gallery / Lifestyle Highlights -->
+            <div class="experience-showcase reveal">
+                <div class="experience-main-img">
+                    <img src="assets/v2/bonfire.png" alt="Pondicherry surf community bonfire night" id="gallery-featured">
+                    <div class="experience-overlay-card glass">
+                        <h3 id="gallery-title" data-en="Beach Bonfire Nights" data-fr="Soirées Feu de Camp">Beach Bonfire Nights</h3>
+                        <p id="gallery-desc" data-en="Share surf stories, sing along, and make lifetime memories under the tropical starlit sky." data-fr="Partagez des histoires de surf et créez des souvenirs sous le ciel étoilé des tropiques.">Share surf stories, sing along, and make lifetime memories under the tropical starlit sky.</p>
+                    </div>
+                </div>
+
+                <div class="experience-thumbnails">
+                    <div class="thumb active" data-img="assets/v2/bonfire.png" data-title-en="Beach Bonfire Nights" data-title-fr="Soirées Feu de Camp" data-desc-en="Share surf stories, sing along, and make lifetime memories under the tropical starlit sky." data-desc-fr="Partagez des histoires de surf et créez des souvenirs sous le ciel étoilé des tropiques.">
+                        <img src="assets/v2/bonfire.png" alt="Bonfire thumbnail">
+                        <div class="thumb-title">Bonfire</div>
+                    </div>
+                    
+                    <div class="thumb" data-img="https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" data-title-en="Yoga + Surf Retreats" data-title-fr="Retraites Yoga + Surf" data-desc-en="Balance your body and soul with sunrise yoga sessions coupled with morning ocean waves." data-desc-fr="Équilibrez votre corps et votre esprit avec des sessions de yoga au lever du soleil et du surf matinal.">
+                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Yoga thumbnail">
+                        <div class="thumb-title">Yoga</div>
+                    </div>
+
+                    <div class="thumb" data-img="https://images.unsplash.com/photo-1517743515433-899478f44ce2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" data-title-en="Community Events" data-title-fr="Événements Communautaires" data-desc-en="Participate in beach cleaning drives, surfing competitions, and coastal conservation programs." data-desc-fr="Participez à des opérations de nettoyage, des compétitions de surf et des programmes de préservation.">
+                        <img src="https://images.unsplash.com/photo-1517743515433-899478f44ce2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Community thumbnail">
+                        <div class="thumb-title">Community</div>
+                    </div>
+
+                    <div class="thumb" data-img="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" data-title-en="Beach Café Culture" data-title-fr="Culture Café de Plage" data-desc-en="Sip local filter coffee or organic juices at trendy ocean-view shacks right next to our training base." data-desc-fr="Savourez un café filtre local ou des jus de fruits frais dans des cafés branchés face à la mer.">
+                        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cafe thumbnail">
+                        <div class="thumb-title">Café</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
+    <!-- 6. Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header text-center reveal">
+                <span class="section-tag" data-en="Stoke Stories" data-fr="Témoignages">Stoke Stories</span>
+                <h2 data-en="Loved by Travelers Worldwide" data-fr="Apprécié des Voyageurs">Loved by Travelers Worldwide</h2>
+                <p data-en="Read stories from people who took their first waves with us at Serenity Beach." data-fr="Découvrez les témoignages de ceux qui ont pris leurs premières vagues avec nous.">Read stories from people who took their first waves with us at Serenity Beach.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card glass reveal">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="testimonial-text" data-en="&ldquo;Traveling solo through India, this surf school was the highlight of my trip. The instructors are incredibly supportive, and by day three, I was consistently catching green waves!&rdquo;" data-fr="&ldquo;Voyageant seule à travers l'Inde, cette école a été le clou de mon voyage. Les instructeurs sont très encourageants et dès le troisième jour, je prenais des vagues de large !&rdquo;">&ldquo;Traveling solo through India, this surf school was the highlight of my trip. The instructors are incredibly supportive, and by day three, I was consistently catching green waves!&rdquo;</p>
+                    <div class="reviewer">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Sarah J.">
+                        <div class="reviewer-info">
+                            <h4>Sarah Jenkins</h4>
+                            <span data-en="Solo Traveler, UK" data-fr="Voyageuse Solo, Royaume-Uni">Solo Traveler, UK</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card glass reveal">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="testimonial-text" data-en="&ldquo;We enrolled our kids (8 & 11) in the Kids Surf Camp. The coaches are trained life-savers, which gave us peace of mind. The children had an absolute blast and can't wait to return!&rdquo;" data-fr="&ldquo;Nous avons inscrit nos enfants (8 et 11 ans) au camp de surf. Les coachs sont des sauveteurs formés, ce qui nous a rassurés. Les enfants se sont éclatés et ont hâte de revenir !&rdquo;">&ldquo;We enrolled our kids (8 & 11) in the Kids Surf Camp. The coaches are trained life-savers, which gave us peace of mind. The children had an absolute blast and can't wait to return!&rdquo;</p>
+                    <div class="reviewer">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Rahul M.">
+                        <div class="reviewer-info">
+                            <h4>The Sharma Family</h4>
+                            <span data-en="Family, Bangalore" data-fr="Famille, Bangalore">Family, Bangalore</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card glass reveal">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="testimonial-text" data-en="&ldquo;Fantastic ocean atmosphere. Surfed at sunrise and sat around the beach bonfire at night. It feels like a big family. Absolute recommendation for international tourists.&rdquo;" data-fr="&ldquo;Ambiance océanique fantastique. Surf au lever du soleil et feu de camp le soir. On s'y sent comme dans une grande famille. Recommandé aux touristes internationaux.&rdquo;">&ldquo;Fantastic ocean atmosphere. Surfed at sunrise and sat around the beach bonfire at night. It feels like a big family. Absolute recommendation for international tourists.&rdquo;</p>
+                    <div class="reviewer">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Marie L.">
+                        <div class="reviewer-info">
+                            <h4>Marie Laurent</h4>
+                            <span data-en="Tourist, France" data-fr="Touriste, France">Tourist, France</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="testimonial-card glass reveal">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-o"></i></div>
+                    <p class="testimonial-text" data-en="&ldquo;Super affordable weekend rates. The instructors didn't just teach surfing; they taught ocean safety and wave currents. Great spot for college groups!&rdquo;" data-fr="&ldquo;Tarifs de week-end super abordables. Les instructeurs n'enseignent pas seulement le surf, ils forment aux courants et à la sécurité. Super endroit pour les étudiants !&rdquo;">&ldquo;Super affordable weekend rates. The instructors didn't just teach surfing; they taught ocean safety and wave currents. Great spot for college groups!&rdquo;</p>
+                    <div class="reviewer">
+                        <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Karthik R.">
+                        <div class="reviewer-info">
+                            <h4>Karthik Raja</h4>
+                            <span data-en="College Student, Chennai" data-fr="Étudiant, Chennai">College Student, Chennai</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header text-center reveal">
+                <span class="section-tag" data-en="Simple Pricing" data-fr="Tarifs Simples">Simple Pricing</span>
+                <h2 data-en="Affordable Surf Packages" data-fr="Nos Forfaits Surf">Affordable Surf Packages</h2>
+                <p data-en="Select the ideal package to begin your ocean journey. All gear, instructions, and safety gear are fully included." data-fr="Sélectionnez le forfait idéal. Tout l'équipement, l'instruction et le matériel de sécurité sont inclus.">Select the ideal package to begin your ocean journey. All gear, instructions, and safety gear are fully included.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Pack 1 -->
+                <div class="pricing-card glass reveal">
+                    <h3 data-en="Trial Session" data-fr="Session d'Essai">Trial Session</h3>
+                    <div class="price">₹1,500<span> / session</span></div>
+                    <p class="desc" data-en="Perfect for absolute beginners to test the waters." data-fr="Idéal pour les débutants qui veulent tester l'eau.">Perfect for absolute beginners to test the waters.</p>
+                    <hr>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="1.5 Hours surf training" data-fr="1h30 d'entraînement">1.5 Hours surf training</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="Premium soft-top surfboard" data-fr="Planche de surf premium">Premium soft-top surfboard</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="UV protective rashguard" data-fr="Lycra de protection UV">UV protective rashguard</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="Dedicated safety coach" data-fr="Coach sécurité dédié">Dedicated safety coach</span></li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline btn-full" data-en="Choose Plan" data-fr="Choisir le forfait">Choose Plan</a>
+                </div>
+
+                <!-- Pack 2 (Most Popular) -->
+                <div class="pricing-card glass popular reveal">
+                    <span class="popular-badge" data-en="MOST POPULAR" data-fr="LE PLUS POPULAIRE">MOST POPULAR</span>
+                    <h3 data-en="Weekend Package" data-fr="Forfait Week-end">Weekend Package</h3>
+                    <div class="price">₹3,800<span> / 3 sessions</span></div>
+                    <p class="desc" data-en="Master the basics and ride your first waves." data-fr="Maîtrisez les bases et prenez vos premières vagues.">Master the basics and ride your first waves.</p>
+                    <hr>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="Three 1.5 Hour sessions" data-fr="Trois sessions de 1h30">Three 1.5 Hour sessions</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="Surfboards & rashguards" data-fr="Planches & lycras inclus">Surfboards & rashguards</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="High-res action photographs" data-fr="Photos d'action HD">High-res action photographs</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="Waves and safety theory" data-fr="Théorie des vagues & sécurité">Waves and safety theory</span></li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary btn-full" data-en="Choose Plan" data-fr="Choisir le forfait">Choose Plan</a>
+                </div>
+
+                <!-- Pack 3 -->
+                <div class="pricing-card glass reveal">
+                    <h3 data-en="Monthly Training" data-fr="Entraînement Mensuel">Monthly Training</h3>
+                    <div class="price">₹12,000<span> / 10 sessions</span></div>
+                    <p class="desc" data-en="For local surf enthusiasts seeking mastery." data-fr="Pour les passionnés locaux visant la maîtrise.">For local surf enthusiasts seeking mastery.</p>
+                    <hr>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="10 Surf sessions (Flexible)" data-fr="10 Sessions (Flexible)">10 Surf sessions (Flexible)</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="Rentals included" data-fr="Équipement inclus">Rentals included</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="Video review & analytics" data-fr="Analyse vidéo & retours">Video review & analytics</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="Surf retreat priority entry" data-fr="Accès prioritaire retraites">Surf retreat priority entry</span></li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline btn-full" data-en="Choose Plan" data-fr="Choisir le forfait">Choose Plan</a>
+                </div>
+
+                <!-- Pack 4 -->
+                <div class="pricing-card glass reveal">
+                    <h3 data-en="Premium Coaching" data-fr="Coaching Premium">Premium Coaching</h3>
+                    <div class="price">₹18,000<span> / 5 sessions</span></div>
+                    <p class="desc" data-en="Exclusive private sessions with aerial analysis." data-fr="Sessions privées exclusives avec analyse aérienne.">Exclusive private sessions with aerial analysis.</p>
+                    <hr>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="1-on-1 private coaching" data-fr="Coaching individuel 1-sur-1">1-on-1 private coaching</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="Personal board selection" data-fr="Sélection de planche personnalisée">Personal board selection</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="Drone video analysis" data-fr="Analyse vidéo par drone">Drone video analysis</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-en="Personalized workout plan" data-fr="Plan physique personnalisé">Personalized workout plan</span></li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline btn-full" data-en="Choose Plan" data-fr="Choisir le forfait">Choose Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FAQ Section -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-header text-center reveal">
+                <span class="section-tag" data-en="Got Questions?" data-fr="Des Questions ?">Got Questions?</span>
+                <h2 data-en="Frequently Asked Questions" data-fr="Questions Fréquentes">Frequently Asked Questions</h2>
+                <p data-en="Everything you need to know before stepping into the ocean." data-fr="Tout ce que vous devez savoir avant de vous jeter à l'eau.">Everything you need to know before stepping into the ocean.</p>
+            </div>
+
+            <div class="faq-container reveal">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span data-en="Is surfing safe for beginners?" data-fr="Le surf est-il sûr pour les débutants ?">Is surfing safe for beginners?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-en="Absolutely. Serenity Beach features a smooth, sandy bottom with gentle waves and zero reef or rocks. Our coaches are certified ISA lifesavers who stay with you in the water at all times." data-fr="Absolument. Serenity Beach a un fond de sable sans récifs ni rochers. Nos coachs sont des sauveteurs certifiés ISA qui vous accompagnent dans l'eau en permanence.">Absolutely. Serenity Beach features a smooth, sandy bottom with gentle waves and zero reef or rocks. Our coaches are certified ISA lifesavers who stay with you in the water at all times.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span data-en="What should I bring to the class?" data-fr="Que dois-je apporter pour le cours ?">What should I bring to the class?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-en="Just bring swimming clothes, sunscreen, a towel, and a change of dry clothes. We provide the surfboards, protective UV rashguards, water, and accessories." data-fr="Apportez simplement un maillot de bain, de la crème solaire, une serviette et des vêtements de rechange. Nous fournissons planches, lycras UV, eau et accessoires.">Just bring swimming clothes, sunscreen, a towel, and a change of dry clothes. We provide the surfboards, protective UV rashguards, water, and accessories.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span data-en="When is the best season for surfing in Pondicherry?" data-fr="Quelle est la meilleure saison pour surfer à Pondichéry ?">When is the best season for surfing in Pondicherry?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-en="Surfing is excellent year-round at Serenity Beach. However, the premium swells occur between October and March. This is when the wind and waves are highly favorable." data-fr="Le surf est excellent toute l'année à Serenity Beach. Cependant, la meilleure houle a lieu d'octobre à mars, lorsque le vent et les vagues sont les plus favorables.">Surfing is excellent year-round at Serenity Beach. However, the premium swells occur between October and March. This is when the wind and waves are highly favorable.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span data-en="Do you provide surfboards for rental?" data-fr="Fournissez-vous des planches en location ?">Do you provide surfboards for rental?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-en="Yes, we offer surfboard rentals for intermediate and advanced surfers. Beginners are required to take lessons first to ensure ocean safety." data-fr="Oui, nous louons des planches aux surfeurs de niveau intermédiaire et avancé. Les débutants doivent suivre des cours au préalable pour des raisons de sécurité.">Yes, we offer surfboard rentals for intermediate and advanced surfers. Beginners are required to take lessons first to ensure ocean safety.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span data-en="What is the minimum age requirement?" data-fr="Quel est l'âge minimum requis ?">What is the minimum age requirement?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-en="The minimum age to join our classes is 6 years. For kids, they must be comfortable in shallow water. Our kids' camps are designed specifically for young wave-riders." data-fr="L'âge minimum est de 6 ans. Les enfants doivent être à l'aise dans l'eau peu profonde. Nos camps enfants sont conçus spécifiquement pour eux.">The minimum age to join our classes is 6 years. For kids, they must be comfortable in shallow water. Our kids' camps are designed specifically for young wave-riders.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Final CTA -->
+    <section class="final-cta">
+        <div class="cta-bg">
+            <img src="https://images.unsplash.com/photo-1415931633537-351070d20b81?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Sunset silhouettes at Serenity Beach Pondicherry" class="cta-image">
+            <div class="cta-overlay"></div>
+        </div>
+        <div class="container text-center cta-content">
+            <h2 class="reveal" data-en="Your First Wave Starts Here" data-fr="Votre Première Vague Commence Ici">Your First Wave Starts Here</h2>
+            <p class="reveal" data-en="Join Pondicherry's top-rated surf family. Claim your slot on the sand today!" data-fr="Rejoignez la meilleure école de surf de Pondichéry. Réservez votre place sur le sable dès aujourd'hui !">Join Pondicherry's top-rated surf family. Claim your slot on the sand today!</p>
+            <a href="#contact" class="btn btn-primary reveal" data-en="Book Your Surf Adventure" data-fr="Réserver Votre Aventure Surf">Book Your Surf Adventure</a>
+        </div>
+    </section>
+
+    <!-- 10. Contact & Footer -->
     <section id="contact" class="contact">
-        <div class="contact-container reveal-up">
-            <div class="contact-info">
-                <h2>Get in Touch</h2>
-                <p>Ready to catch some waves? Reach out to us to book your lesson or ask any questions.</p>
-                <div class="info-item">
-                    <i class="fa-solid fa-location-dot"></i>
-                    <span>Serenity Beach, Kottakuppam, Puducherry 605104</span>
+        <div class="container">
+            <div class="contact-box glass reveal">
+                <div class="contact-info-panel">
+                    <h2 data-en="Reach Out" data-fr="Contactez-nous">Reach Out</h2>
+                    <p data-en="Have questions or want customized packages? Send us a message or start a WhatsApp chat." data-fr="Des questions ou besoin d'un forfait sur mesure ? Envoyez-nous un message ou contactez-nous sur WhatsApp.">Have questions or want customized packages? Send us a message or start a WhatsApp chat.</p>
+                    
+                    <div class="contact-details">
+                        <div class="detail-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <h4 data-en="Location" data-fr="Adresse">Location</h4>
+                                <p>Serenity Beach, Kottakuppam, Puducherry, 605104</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <h4 data-en="Phone" data-fr="Téléphone">Phone</h4>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <h4 data-en="Email" data-fr="Email">Email</h4>
+                                <p>aloha@saltandwave.co</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp CTA -->
+                    <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-btn">
+                        <i class="fa-brands fa-whatsapp"></i> <span data-en="Book via WhatsApp" data-fr="Réserver via WhatsApp">Book via WhatsApp</span>
+                    </a>
+
+                    <!-- Social Icons -->
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
                 </div>
-                <div class="info-item">
-                    <i class="fa-solid fa-phone"></i>
-                    <span>+91 98765 43210</span>
-                </div>
-                <div class="info-item">
-                    <i class="fa-solid fa-envelope"></i>
-                    <span>hello@pondisurf.com</span>
-                </div>
-                <div class="social-links">
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+
+                <div class="contact-form-panel">
+                    <h2 data-en="Book Your Ride" data-fr="Réservez Votre Session">Book Your Ride</h2>
+                    <form class="booking-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="tel" placeholder="Phone Number" required>
+                            </div>
+                            <div class="form-group">
+                                <select required>
+                                    <option value="" disabled selected data-en="Select Package" data-fr="Forfait">Select Package</option>
+                                    <option value="trial" data-en="Trial Session" data-fr="Session d'Essai">Trial Session</option>
+                                    <option value="weekend" data-en="Weekend Package" data-fr="Forfait Week-end">Weekend Package</option>
+                                    <option value="monthly" data-en="Monthly Training" data-fr="Entraînement Mensuel">Monthly Training</option>
+                                    <option value="premium" data-en="Premium Coaching" data-fr="Coaching Premium">Premium Coaching</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="4" placeholder="Any special notes or health considerations?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" data-en="Submit Booking Request" data-fr="Envoyer la demande">Submit Booking Request</button>
+                    </form>
                 </div>
             </div>
-            <form class="contact-form">
-                <div class="form-group">
-                    <input type="text" id="name" placeholder="Your Name" required>
-                </div>
-                <div class="form-group">
-                    <input type="email" id="email" placeholder="Your Email" required>
-                </div>
-                <div class="form-group">
-                    <select id="package" required>
-                        <option value="" disabled selected>Select a Package</option>
-                        <option value="taster">Taster Session</option>
-                        <option value="beginner">3-Day Beginner Course</option>
-                        <option value="rental">Board Rental</option>
-                        <option value="other">Other Inquiry</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
-                </div>
-                <button type="submit" class="btn primary-btn">Send Message</button>
-            </form>
+            
+            <!-- Map Embed -->
+            <div class="map-embed-container reveal">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.946977227743!2d79.8436814!3d11.9780072!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5361a355555555%3A0xe2126e7a2b919318!2sSerenity%20Beach!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
         </div>
     </section>
 
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Pondicherry Surf School. All rights reserved.</p>
-        <p>Ride the good vibe at Serenity Beach.</p>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-water-wave"></i></span>
+                    <span class="logo-text">SALT & WAVE</span>
+                </a>
+                <p data-en="Providing professional surf training, ocean awareness, and community adventures at Serenity Beach, Pondicherry since 2016." data-fr="Fournissant un entraînement professionnel, une sensibilisation à l'océan et des aventures communautaires à Serenity Beach depuis 2016.">Providing professional surf training, ocean awareness, and community adventures at Serenity Beach, Pondicherry since 2016.</p>
+            </div>
+
+            <!-- Instagram Feed Placeholder -->
+            <div class="footer-insta">
+                <h4 data-en="Instagram Feed" data-fr="Flux Instagram">Instagram Feed</h4>
+                <div class="insta-grid">
+                    <a href="#" class="insta-item"><img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Surf 1"></a>
+                    <a href="#" class="insta-item"><img src="https://images.unsplash.com/photo-1516515860838-89793132fcb4?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Surf 2"></a>
+                    <a href="#" class="insta-item"><img src="https://images.unsplash.com/photo-1415931633537-351070d20b81?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Surf 3"></a>
+                    <a href="#" class="insta-item"><img src="https://images.unsplash.com/photo-1520116468816-95b69f847357?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Surf 4"></a>
+                </div>
+            </div>
+
+            <!-- Newsletter Signup -->
+            <div class="footer-newsletter">
+                <h4 data-en="Surf Newsletter" data-fr="Lettre d'Information">Surf Newsletter</h4>
+                <p data-en="Subscribe to receive updates on high swell forecasts, weekend retreats, and coastal parties." data-fr="Abonnez-vous pour recevoir les prévisions de houle, les retraites du week-end et les soirées.">Subscribe to receive updates on high swell forecasts, weekend retreats, and coastal parties.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email Address" required>
+                    <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Salt & Wave Academy. All rights reserved. <span data-en="SEO optimized for Surfing in Pondicherry" data-fr="Optimisé SEO pour le surf à Pondichéry">SEO optimized for Surfing in Pondicherry</span></p>
+            </div>
+        </div>
     </footer>
 
+    <!-- Custom JS -->
     <script src="script.js"></script>
 </body>
 </html>

@@ -1,42 +1,73 @@
-// Mobile Navigation
-const navSlide = () => {
-    const burger = document.querySelector('.burger');
-    const nav = document.querySelector('.nav-links');
-    const navLinks = document.querySelectorAll('.nav-links li');
+document.addEventListener('DOMContentLoaded', () => {
+    // Current Active Language
+    let currentLang = 'en';
 
-    burger.addEventListener('click', () => {
-        // Toggle Nav
-        nav.classList.toggle('nav-active');
-
-        // Animate Links
-        navLinks.forEach((link, index) => {
-            if (link.style.animation) {
-                link.style.animation = '';
+    // 1. Language Toggle Logic
+    const langBtns = document.querySelectorAll('.lang-btn');
+    const updateLanguage = (lang) => {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        
+        // Update language buttons active state
+        langBtns.forEach(btn => {
+            if (btn.getAttribute('data-lang') === lang) {
+                btn.classList.add('active');
             } else {
-                link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                btn.classList.remove('active');
             }
         });
 
-        // Burger Animation
-        burger.classList.toggle('toggle');
-    });
-
-    // Close nav when clicking a link
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            if(nav.classList.contains('nav-active')) {
-                nav.classList.remove('nav-active');
-                burger.classList.remove('toggle');
-                navLinks.forEach(link => {
-                    link.style.animation = '';
-                });
+        // Translate text Content
+        const elementsToTranslate = document.querySelectorAll('[data-en][data-fr]');
+        elementsToTranslate.forEach(el => {
+            const translation = el.getAttribute(`data-${lang}`);
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                el.placeholder = translation;
+            } else if (el.tagName === 'OPTION') {
+                el.textContent = translation;
+            } else {
+                el.innerHTML = translation;
             }
         });
-    });
-}
+    };
 
-// Navbar Scroll Effect
-const handleScroll = () => {
+    langBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const selectedLang = btn.getAttribute('data-lang');
+            updateLanguage(selectedLang);
+        });
+    });
+
+    // 2. Mobile Navbar Menu Toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinksList = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinksList) {
+        menuToggle.addEventListener('click', () => {
+            navLinksList.classList.toggle('mobile-active');
+            menuToggle.classList.toggle('open');
+            // Toggle hamburger animation
+            const bars = menuToggle.querySelectorAll('.bar');
+            bars[0].style.transform = menuToggle.classList.contains('open') ? 'rotate(45deg) translate(6px, 6px)' : '';
+            bars[1].style.opacity = menuToggle.classList.contains('open') ? '0' : '1';
+            bars[2].style.transform = menuToggle.classList.contains('open') ? 'rotate(-45deg) translate(5px, -5px)' : '';
+        });
+
+        // Close menu when link is clicked
+        const navItems = navLinksList.querySelectorAll('a');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinksList.classList.remove('mobile-active');
+                menuToggle.classList.remove('open');
+                const bars = menuToggle.querySelectorAll('.bar');
+                bars[0].style.transform = '';
+                bars[1].style.opacity = '1';
+                bars[2].style.transform = '';
+            });
+        });
+    }
+
+    // 3. Navbar scroll effect
     const navbar = document.querySelector('.navbar');
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
@@ -45,65 +76,134 @@ const handleScroll = () => {
             navbar.classList.remove('scrolled');
         }
     });
-}
 
-// Scroll Reveal Animations
-const revealElements = () => {
-    const reveals = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
+    // 4. Parallax Effect on Hero
+    const heroImage = document.querySelector('.hero-image');
+    window.addEventListener('scroll', () => {
+        if (heroImage) {
+            let offset = window.scrollY;
+            heroImage.style.transform = `translateY(${offset * 0.4}px)`;
+        }
+    });
 
-    const observer = new IntersectionObserver((entries) => {
+    // 5. Scroll Reveal Intersection Observer
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
+                observer.unobserve(entry.target);
             }
         });
-    }, {
-        threshold: 0.15,
-        rootMargin: "0px 0px -50px 0px"
-    });
+    }, observerOptions);
 
-    reveals.forEach(reveal => {
-        observer.observe(reveal);
-    });
-}
+    revealElements.forEach(el => revealObserver.observe(el));
 
-// Form Submission handling (Prevent default for UI purposes)
-const handleForm = () => {
-    const form = document.querySelector('.contact-form');
-    if(form) {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const btn = form.querySelector('button');
-            const originalText = btn.innerText;
-            btn.innerText = 'Sending...';
-            btn.style.opacity = '0.7';
-            
-            // Simulate API call
-            setTimeout(() => {
-                btn.innerText = 'Message Sent!';
-                btn.style.background = '#28a745';
-                btn.style.color = '#fff';
-                btn.style.opacity = '1';
-                form.reset();
-                
+    // 6. Experience Section Gallery Thumbnails
+    const thumbs = document.querySelectorAll('.thumb');
+    const featuredImg = document.getElementById('gallery-featured');
+    const galleryTitle = document.getElementById('gallery-title');
+    const galleryDesc = document.getElementById('gallery-desc');
+
+    thumbs.forEach(thumb => {
+        thumb.addEventListener('click', () => {
+            // Remove active class from other thumbnails
+            thumbs.forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+
+            // Get thumbnail data
+            const imgPath = thumb.getAttribute('data-img');
+            const titleEn = thumb.getAttribute('data-title-en');
+            const titleFr = thumb.getAttribute('data-title-fr');
+            const descEn = thumb.getAttribute('data-desc-en');
+            const descFr = thumb.getAttribute('data-desc-fr');
+
+            // Apply updates
+            if (featuredImg) {
+                featuredImg.style.opacity = 0;
                 setTimeout(() => {
-                    btn.innerText = originalText;
-                    btn.style.background = '';
-                }, 3000);
-            }, 1500);
+                    featuredImg.src = imgPath;
+                    featuredImg.style.opacity = 1;
+                }, 200);
+            }
+
+            if (galleryTitle) {
+                galleryTitle.setAttribute('data-en', titleEn);
+                galleryTitle.setAttribute('data-fr', titleFr);
+                galleryTitle.innerHTML = currentLang === 'en' ? titleEn : titleFr;
+            }
+
+            if (galleryDesc) {
+                galleryDesc.setAttribute('data-en', descEn);
+                galleryDesc.setAttribute('data-fr', descFr);
+                galleryDesc.innerHTML = currentLang === 'en' ? descEn : descFr;
+            }
+        });
+    });
+
+    // 7. FAQ Accordion Toggle
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    faqQuestions.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const faqItem = btn.parentElement;
+            const faqAnswer = faqItem.querySelector('.faq-answer');
+            const isActive = faqItem.classList.contains('active');
+
+            // Close all open FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.faq-answer').style.maxHeight = null;
+            });
+
+            // Toggle active state
+            if (!isActive) {
+                faqItem.classList.add('active');
+                faqAnswer.style.maxHeight = faqAnswer.scrollHeight + 'px';
+            }
+        });
+    });
+
+    // 8. Simulated Booking and Newsletter Submissions
+    const quickBookingForm = document.querySelector('.quick-booking-form');
+    if (quickBookingForm) {
+        quickBookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const date = document.getElementById('booking-date').value;
+            const program = document.getElementById('booking-program').value;
+            const alertMsg = currentLang === 'en' 
+                ? `Booking inquiry registered for ${date} (Program: ${program}). We will contact you soon!`
+                : `Demande d'inscription enregistrée pour le ${date} (Programme: ${program}). Nous vous contacterons bientôt !`;
+            alert(alertMsg);
+            quickBookingForm.reset();
         });
     }
-}
 
-// Initialize
-document.addEventListener('DOMContentLoaded', () => {
-    navSlide();
-    handleScroll();
-    revealElements();
-    handleForm();
-    
-    // Check initial scroll position for navbar
-    if (window.scrollY > 50) {
-        document.querySelector('.navbar').classList.add('scrolled');
+    const bookingForm = document.querySelector('.booking-form');
+    if (bookingForm) {
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const alertMsg = currentLang === 'en'
+                ? "Your surf booking request has been submitted successfully! Check your email or phone for confirmation details."
+                : "Votre demande de réservation a été soumise avec succès ! Vérifiez votre e-mail ou téléphone pour confirmation.";
+            alert(alertMsg);
+            bookingForm.reset();
+        });
+    }
+
+    const newsletterForm = document.querySelector('.newsletter-form');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const alertMsg = currentLang === 'en'
+                ? "Awesome! You are now subscribed to the swell alerts and community newsletter."
+                : "Super ! Vous êtes maintenant inscrit aux alertes de houle et à la lettre d'information.";
+            alert(alertMsg);
+            newsletterForm.reset();
+        });
     }
 });
